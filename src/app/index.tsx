@@ -1,14 +1,11 @@
 import { Link } from 'expo-router';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import PlantCard from '../components/PlantCard';
-import { Plant } from '../types';
-
-const plants: Plant[] = [
-  { id: '1', name: 'Cactus', place: 'Bedroom', everyDays: 7, lastWatered: Date.now(), photoUri: '' },
-  { id: '2', name: 'Rose', place: 'Balcony', everyDays: 2, lastWatered: 0, photoUri: '' },
-];
+import { usePlants } from '../context/PlantsContext';
 
 export default function Home() {
+  const { plants } = usePlants();
+
   return (
     <View style={styles.screen}>
       <Text style={styles.title}>Hello! 🌱</Text>
