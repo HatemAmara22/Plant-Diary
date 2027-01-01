@@ -4,7 +4,9 @@ import PlantCard from '../components/PlantCard';
 import { usePlants } from '../context/PlantsContext';
 
 export default function Home() {
-  const { plants } = usePlants();
+  const { plants, loading } = usePlants();
+
+  if (loading) return <Text>Loading...</Text>;
 
   return (
     <View style={styles.screen}>
